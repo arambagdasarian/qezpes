@@ -57,14 +57,6 @@ export const MADE_STEPS: MadeStep[] = [
     alt: "A heat gun curing a red heart print, a squeegee pulling red ink through a screen, then the heat press",
   },
   {
-    where: "Yerevan · the studio",
-    title: "Worn by real people",
-    hy: "իրական մարդիկ",
-    text: "Every drop is shot in Yerevan — real people, long studio days and a lot of laughing between takes.",
-    ...clip("made-shoot"),
-    alt: "Behind the scenes: a model in an oversized grey tee posing in a white studio",
-  },
-  {
     where: "By hand · to your door",
     title: "Packed with love",
     hy: "փաթեթավորված սիրով",

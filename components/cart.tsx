@@ -120,7 +120,8 @@ export function CartDrawer() {
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
   const totalAmd = detailed.reduce((s, l) => s + l.product.priceAmd * l.qty, 0);
-  const totalUsd = detailed.reduce((s, l) => s + l.product.priceUsd * l.qty, 0);
+  const totalUsd = detailed.reduce((s, l) => s + (l.product.priceUsd ?? 0) * l.qty, 0);
+  const usdKnown = detailed.every((l) => l.product.priceUsd);
 
   // Card payments arrive with the Ameriabank vPOS integration; until then,
   // orders go through Instagram DM with the bag contents pre-copied.
@@ -128,7 +129,7 @@ export function CartDrawer() {
     const summary = detailed
       .map((l) => `• ${l.product.name} — ${l.color.name} / ${l.size} × ${l.qty}`)
       .join("\n");
-    const text = `Hi QezPes 🩷 I'd like to order:\n${summary}\nTotal: ${AMD(totalAmd)} (${USD(totalUsd)})`;
+    const text = `Hi QezPes 🩷 I'd like to order:\n${summary}\nTotal: ${AMD(totalAmd)}${usdKnown ? ` (${USD(totalUsd)})` : ""}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -182,7 +183,7 @@ export function CartDrawer() {
                 </div>
               </div>
               <div>
-                <div className="cart-item__price">{USD(l.product.priceUsd * l.qty)}</div>
+                <div className="cart-item__price">{AMD(l.product.priceAmd * l.qty)}</div>
                 <button className="cart-item__remove" onClick={() => remove(i)}>
                   remove
                 </button>
@@ -201,7 +202,7 @@ export function CartDrawer() {
           <div className="cart__total">
             <span>
               Total
-              <small>{USD(totalUsd)} in the US</small>
+              {usdKnown && totalUsd > 0 && <small>{USD(totalUsd)} in the US</small>}
             </span>
             <span>{AMD(totalAmd)}</span>
           </div>

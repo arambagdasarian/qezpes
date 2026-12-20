@@ -16,13 +16,20 @@ export default function ProductCard({ product }: { product: Product }) {
 
   const color = product.colorways.find((c) => c.id === colorId)!;
   const hasTurn = Boolean(color.front && color.back);
+  // studio front without a back shot yet: hover reveals the on-body photo instead
+  const wornHover = Boolean(product.packshot && color.front && !color.back);
+  const interactive = hasTurn || wornHover;
 
   const addToBag = () => {
     add({ productId: product.id, colorId, size });
     setOpen(true);
   };
 
-  const views: View[] = product.packshot ? ["front", "back", "worn"] : ["front", "back"];
+  const views: View[] = !product.packshot
+    ? ["front", "back"]
+    : color.back
+      ? ["front", "back", "worn"]
+      : ["front", "worn"];
   const label: Record<View, string> = product.packshot
     ? { front: "Front", back: "Back", worn: "Worn" }
     : { front: "1", back: "2", worn: "" };
@@ -33,6 +40,7 @@ export default function ProductCard({ product }: { product: Product }) {
         className={`card__media${product.packshot ? " card__media--studio" : ""}`}
         data-view={view}
         data-turn={hasTurn ? "" : undefined}
+        data-worn-hover={wornHover ? "" : undefined}
       >
         {product.badge && <span className="card__badge">{product.badge}</span>}
         {product.colorways.map((c) => {
@@ -41,7 +49,7 @@ export default function ProductCard({ product }: { product: Product }) {
           return (
             <div key={c.id} className={`turn${active ? " active" : ""}`} aria-hidden={!active}>
               <img
-                className="turn__face turn__face--front"
+                className={`turn__face turn__face--front${product.packshot && !c.front ? " turn__face--photo" : ""}`}
                 src={asset(front)}
                 alt={`${product.name} in ${c.name}, front`}
                 loading="lazy"
@@ -68,7 +76,7 @@ export default function ProductCard({ product }: { product: Product }) {
             </div>
           );
         })}
-        {hasTurn && (
+        {interactive && (
           <>
             <span className="card__hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="14" height="14">
@@ -81,7 +89,7 @@ export default function ProductCard({ product }: { product: Product }) {
                   strokeLinejoin="round"
                 />
               </svg>
-              {product.packshot ? "hover to turn" : "hover for more"}
+              {hasTurn && product.packshot ? "hover to turn" : wornHover ? "hover to see it on" : "hover for more"}
             </span>
             <div className="views" role="group" aria-label="Choose view">
               {views.map((v) => (
@@ -146,7 +154,9 @@ export default function ProductCard({ product }: { product: Product }) {
         <div className="card__foot">
           <div className="price">
             <span className="price__amd">{AMD(product.priceAmd)}</span>
-            <span className="price__usd">{USD(product.priceUsd)} in the US</span>
+            {product.priceUsd ? (
+              <span className="price__usd">{USD(product.priceUsd)} in the US</span>
+            ) : null}
           </div>
           <button className="add" onClick={addToBag}>
             Add to bag

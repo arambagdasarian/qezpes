@@ -225,6 +225,7 @@ button {
   }
   .nav__links .nav__ig,
   .nav__links a[href="#kids"],
+  .nav__links a[href="#story"],
   .nav__long {
     display: none;
   }
@@ -785,18 +786,25 @@ html.js .reveal:not(.is-in) {
   position: absolute;
   inset: 0;
   opacity: 0;
-  scale: 1.08;
-  clip-path: inset(8% 8% 8% 8% round 22px);
-  transition:
-    opacity 0.7s ease,
-    scale 1.4s var(--ease-out),
-    clip-path 1s var(--ease-out);
+  z-index: 0;
+  /* outgoing clip stays fully visible underneath until the new one has covered it */
+  transition: opacity 0s linear 0.8s;
 }
 
 .made__media.on {
   opacity: 1;
-  scale: 1;
-  clip-path: inset(0 0 0 0 round 22px);
+  z-index: 1;
+  transition: opacity 0.75s ease;
+}
+
+.made__media.on video,
+.made__media.on img {
+  animation: media-settle 1.6s var(--ease-out) both;
+}
+
+@keyframes media-settle {
+  from { scale: 1.06; }
+  to { scale: 1; }
 }
 
 .made__media video,
@@ -1021,12 +1029,13 @@ html.js .reveal:not(.is-in) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .made__media,
   .made__step > * {
     transition: opacity 0.3s ease;
     translate: none;
-    scale: none;
-    clip-path: none;
+  }
+  .made__media.on video,
+  .made__media.on img {
+    animation: none;
   }
   .stitched__fill,
   .stitched__run {
@@ -1206,6 +1215,288 @@ html.js .reveal:not(.is-in) {
   }
 }
 
+/* ————— winter sets feature ————— */
+
+.winter {
+  --set: #a3161f;
+  position: relative;
+  padding-block: clamp(4.5rem, 10vh, 7rem);
+  background:
+    radial-gradient(60% 70% at 15% 30%, color-mix(in srgb, var(--set) 28%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--cream) 0%, color-mix(in srgb, var(--set) 10%, var(--paper)) 100%);
+  transition: background 0.8s ease;
+}
+
+.winter__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.winter__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 40px 80px -44px rgba(54, 36, 25, 0.6);
+}
+
+.winter__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.winter__layer.on {
+  opacity: 1;
+}
+
+.winter__shot,
+.winter__worn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease, scale 0.9s var(--ease-out);
+}
+
+.winter__shot {
+  object-fit: contain;
+  padding: 5%;
+}
+
+.winter__shot.on {
+  opacity: 1;
+}
+
+.winter__worn {
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .winter__media--studio:hover .winter__layer.on .winter__worn {
+    opacity: 1;
+  }
+  .winter__media--studio:hover .card__hint {
+    opacity: 0;
+  }
+}
+
+.winter__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  animation: fade-in 0.5s ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.winter__thumbs {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.winter__thumbs button {
+  position: relative;
+  flex: 0 0 64px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  background: #fff;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.winter__thumbs button.on {
+  border-color: var(--cherry);
+  opacity: 1;
+}
+
+.winter__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.winter__thumbs span {
+  position: absolute;
+  inset: auto 0 0 0;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cocoa);
+  background: rgba(255, 255, 255, 0.82);
+  padding: 2px 0;
+  text-align: center;
+}
+
+.winter__title {
+  margin-top: 0.4rem;
+  font-family: var(--display);
+  font-variation-settings: "SOFT" 100, "opsz" 72;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.04;
+  color: var(--cocoa);
+}
+
+.winter__title em {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--cherry);
+}
+
+.winter__lead {
+  margin-top: 1.1rem;
+  max-width: 46ch;
+  color: var(--cocoa-soft);
+  font-size: 1.04rem;
+}
+
+.winter__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+}
+
+.winter__color {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid color-mix(in srgb, var(--cocoa) 14%, transparent);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cocoa);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.winter__color.on {
+  border-color: var(--cocoa);
+  background: #fff;
+}
+
+.winter__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.winter__dot.ringed {
+  box-shadow: inset 0 0 0 1px rgba(54, 36, 25, 0.25);
+}
+
+.winter__meta {
+  margin-top: 0.7rem;
+  font-size: 0.86rem;
+  color: var(--cocoa-soft);
+}
+
+.winter__pieces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.winter__piece {
+  display: grid;
+  gap: 0.1rem;
+  text-align: left;
+  border: 1.5px solid color-mix(in srgb, var(--cocoa) 14%, transparent);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  padding: 0.75rem 0.85rem;
+  color: var(--cocoa);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.3s var(--ease-out);
+}
+
+.winter__piece.on {
+  border-color: var(--cherry);
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.winter__piece-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.winter__piece-note {
+  font-size: 0.74rem;
+  color: var(--cocoa-soft);
+}
+
+.winter__piece-price {
+  margin-top: 0.35rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--cherry);
+}
+
+.winter__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+
+.winter__fit {
+  font-size: 0.8rem;
+  color: var(--cocoa-soft);
+}
+
+.winter__buy {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+}
+
+.winter__price {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--cocoa);
+}
+
+@media (max-width: 880px) {
+  .winter__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .winter__pieces {
+    grid-template-columns: 1fr;
+  }
+  .winter__buy .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
 /* ————— shop ————— */
 
 .shop__grid {
@@ -1241,7 +1532,7 @@ html.js .reveal:not(.is-in) {
 .card__media--studio {
   background:
     radial-gradient(46% 6% at 50% 87%, rgba(54, 36, 25, 0.18), transparent 70%),
-    radial-gradient(120% 90% at 50% 25%, #ffffff 0%, #f7f2ee 62%, #efe7e2 100%);
+    #ffffff;
 }
 
 .turn {
@@ -1305,7 +1596,16 @@ html.js .reveal:not(.is-in) {
   opacity: 1;
 }
 
+/* product photo standing in on a studio card (no packshot for this colorway yet) */
+.card__media--studio .turn__face--front.turn__face--photo {
+  object-fit: cover;
+  padding: 0;
+}
+
 @media (hover: hover) {
+  .card:hover .card__media--studio[data-worn-hover][data-view="front"] .turn.active .turn__face--worn {
+    opacity: 1;
+  }
   .card:hover .card__media--studio[data-turn][data-view="front"] .turn.active {
     transform: rotateY(180deg);
   }

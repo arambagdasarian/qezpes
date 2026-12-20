@@ -20,8 +20,8 @@ export default function Kids() {
             QezPes, <em>but make it mini.</em>
           </h2>
           <p className="kids__copy">
-            Tiny tees and shorts for ages 3–15, made for playing, running, and big dreams — so the
-            littlest ones grow up hearing it early: դու բավարար ես, you are enough.
+            Tiny tees and shorts for ages 3–15 — so the littlest ones hear it early: դու բավարար
+            ես.
           </p>
           <div className="hero__ctas">
             <a className="btn btn--primary" href="#shop">

@@ -19,7 +19,7 @@ export default function Shop() {
           </p>
         </Reveal>
         <div className="shop__grid">
-          {PRODUCTS.map((p, i) => (
+          {PRODUCTS.filter((p) => !p.hidden).map((p, i) => (
             <Reveal key={p.id} delay={Math.min(i % 4, 3) * 0.08}>
               <ProductCard product={p} />
             </Reveal>

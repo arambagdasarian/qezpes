@@ -26,10 +26,8 @@ export default function Story() {
               while the words on them waited.
             </p>
             <p>
-              We came back because those words were the ones we needed ourselves:{" "}
-              <strong>դու բավարար ես — you are enough.</strong> Every piece is designed and
-              embroidered in Armenia by founder Anna Baghdasaryan, packed by hand with a note and
-              a ribbon, and worn like a hug you give yourself.
+              We came back for the words we needed ourselves:{" "}
+              <strong>դու բավարար ես — you are enough.</strong>
             </p>
           </div>
           <div className="timeline">

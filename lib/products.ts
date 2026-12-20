@@ -14,12 +14,13 @@ export type Product = {
   hy: string; // Armenian name / line
   blurb: string;
   priceAmd: number;
-  priceUsd: number; // cents
+  priceUsd?: number; // cents (omitted where no US price is set)
   sizes: string[];
   colorways: Colorway[];
   badge?: string;
   wide?: boolean;
   packshot?: boolean; // front/back are studio cut-outs (vs. lifestyle photos)
+  hidden?: boolean; // sold through a feature section, not the main grid
 };
 
 export const PRODUCTS: Product[] = [
@@ -35,13 +36,13 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Seven colors",
     colorways: [
-      { id: "gentle", name: "Gentle", hex: "#f1ebe0", img: "/img/tee-gentle-1.jpg", front: "/img/products/signature-gentle-front.webp", back: "/img/products/signature-gentle-back.webp", ringed: true },
-      { id: "blush", name: "Blush", hex: "#c58a8f", img: "/img/tee-blush-1.jpg", front: "/img/products/signature-blush-front.webp", back: "/img/products/signature-blush-back.webp" },
-      { id: "brownie", name: "Brownie", hex: "#462e24", img: "/img/tee-brownie-1.jpg", front: "/img/products/signature-brownie-front.webp", back: "/img/products/signature-brownie-back.webp" },
-      { id: "noir", name: "Noir", hex: "#211e1f", img: "/img/tee-noir-1.jpg", front: "/img/products/signature-noir-front.webp", back: "/img/products/signature-noir-back.webp" },
-      { id: "navy", name: "Navy", hex: "#28304a", img: "/img/tee-navy-1.jpg", front: "/img/products/signature-navy-front.webp", back: "/img/products/signature-navy-back.webp" },
-      { id: "radiant", name: "Radiant", hex: "#77202c", img: "/img/tee-radiant-1.jpg", front: "/img/products/signature-radiant-front.webp", back: "/img/products/signature-radiant-back.webp" },
-      { id: "brave", name: "Brave", hex: "#a6a3a8", img: "/img/tee-brave-1.jpg", front: "/img/products/signature-brave-front.webp", back: "/img/products/signature-brave-back.webp" },
+      { id: "gentle", name: "Gentle", hex: "#f1ebe0", img: "/img/tee-gentle-1.jpg", front: "/img/products/signature-gentle-front.webp", ringed: true },
+      { id: "blush", name: "Blush", hex: "#c58a8f", img: "/img/tee-blush-1.jpg", front: "/img/products/signature-blush-front.webp" },
+      { id: "brownie", name: "Brownie", hex: "#462e24", img: "/img/tee-brownie-1.jpg", front: "/img/products/signature-brownie-front.webp" },
+      { id: "noir", name: "Noir", hex: "#211e1f", img: "/img/tee-noir-1.jpg", front: "/img/products/signature-noir-front.webp" },
+      { id: "navy", name: "Navy", hex: "#28304a", img: "/img/tee-navy-1.jpg", front: "/img/products/signature-navy-front.webp" },
+      { id: "radiant", name: "Radiant", hex: "#77202c", img: "/img/tee-radiant-1.jpg", front: "/img/products/signature-radiant-front.webp" },
+      { id: "brave", name: "Brave", hex: "#a6a3a8", img: "/img/tee-brave-1.jpg", front: "/img/products/signature-brave-front.webp" },
     ],
   },
   {
@@ -56,7 +57,7 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Embroidered",
     colorways: [
-      { id: "cherry", name: "Cherry", hex: "#ee8a84", img: "/img/tee-cherry-1.jpg", front: "/img/products/cherry-cherry-front.webp", back: "/img/products/cherry-cherry-back.webp" },
+      { id: "cherry", name: "Cherry", hex: "#ee8a84", img: "/img/tee-cherry-1.jpg", front: "/img/products/cherry-cherry-front.webp" },
     ],
   },
   {
@@ -71,7 +72,7 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Embroidered",
     colorways: [
-      { id: "ivory", name: "Ivory", hex: "#f4ede1", img: "/img/tee-selflove-1.jpg", front: "/img/products/selflove-ivory-front.webp", back: "/img/products/selflove-ivory-back.webp", ringed: true },
+      { id: "ivory", name: "Ivory", hex: "#f4ede1", img: "/img/tee-selflove-1.jpg", front: "/img/products/selflove-ivory-front.webp", ringed: true },
     ],
   },
   {
@@ -86,8 +87,8 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Limited drop",
     colorways: [
-      { id: "wine", name: "Wine", hex: "#6e1423", img: "/img/valentine-qezkes-2.jpg", front: "/img/products/qezkes-wine-front.webp", back: "/img/products/qezkes-wine-back.webp" },
-      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/valentine-duo-1.jpg", front: "/img/products/qezkes-ivory-front.webp", back: "/img/products/qezkes-ivory-back.webp", ringed: true },
+      { id: "wine", name: "Wine", hex: "#6e1423", img: "/img/valentine-qezkes-2.jpg", front: "/img/products/qezkes-wine-front.webp" },
+      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/valentine-duo-1.jpg", ringed: true },
     ],
   },
   {
@@ -101,7 +102,7 @@ export const PRODUCTS: Product[] = [
     priceUsd: 4900,
     sizes: ["S–M", "L–XL"],
     colorways: [
-      { id: "stone", name: "Stone", hex: "#aba9ae", img: "/img/tee-strong-1.jpg", front: "/img/products/strong-stone-front.webp", back: "/img/products/strong-stone-back.webp" },
+      { id: "stone", name: "Stone", hex: "#aba9ae", img: "/img/tee-strong-1.jpg", front: "/img/products/strong-stone-front.webp" },
     ],
   },
   {
@@ -149,6 +150,55 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
+
+
+// ——— QezPes Winter Sets (pre-sale Dec 2026) ———
+// Cloud / Papaya / Cherry tops are hoodies; Earl Grey Latte / Espresso are half-zips.
+export type WinterColor = Colorway & { top: "Hoodie" | "Half-zip"; emoji: string; piping: string; pants: string };
+
+const W = (id: string, name: string, hex: string, top: WinterColor["top"], emoji: string, piping: string, ringed = false): WinterColor => ({
+  id,
+  name,
+  hex,
+  top,
+  emoji,
+  piping,
+  ringed,
+  img: `/img/sets/${id}-1.jpg`,
+  front: `/img/products/winter-${id}-top-front.webp`,
+  pants: `/img/products/winter-${id}-pants-front.webp`,
+});
+
+export const WINTER_COLORS: WinterColor[] = [
+  W("cherry", "Cherry", "#a3161f", "Hoodie", "♥️", "cream piping"),
+  W("papaya", "Papaya", "#f4a08a", "Hoodie", "🍑", "wine piping"),
+  W("cloud", "Cloud", "#f3efe6", "Hoodie", "☁️", "wine piping", true),
+  W("earlgrey", "Earl Grey Latte", "#b8b0a8", "Half-zip", "🩶", "black piping"),
+  W("espresso", "Espresso", "#4a2e25", "Half-zip", "🤎", "cream piping"),
+];
+
+export const WINTER_PIECES = [
+  { id: "winter-set", label: "Full set", note: "top + sweatpants", priceAmd: 29900 },
+  { id: "winter-top", label: "Top", note: "hoodie or half-zip", priceAmd: 15900 },
+  { id: "winter-pants", label: "Sweatpants", note: "wide-leg, piped", priceAmd: 15900 },
+] as const;
+
+const winterProduct = (id: string, name: string, priceAmd: number): Product => ({
+  id,
+  name,
+  hy: "ձմեռային սեթ",
+  blurb: "",
+  priceAmd,
+  sizes: ["S", "M", "L"],
+  colorways: WINTER_COLORS,
+  hidden: true,
+});
+
+PRODUCTS.push(
+  winterProduct("winter-set", "Winter Set", 29900),
+  winterProduct("winter-top", "Winter Set top", 15900),
+  winterProduct("winter-pants", "Winter Set sweatpants", 15900)
+);
 
 export const AMD = (n: number) => `${n.toLocaleString("en-US").replace(/,/g, ".")} ֏`;
 export const USD = (cents: number) => `$${(cents / 100).toFixed(0)}`;

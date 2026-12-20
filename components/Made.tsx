@@ -71,14 +71,34 @@ export default function Made() {
     };
   }, []);
 
-  // only the visible step's video plays
+  // warm every step clip once the section approaches, so switching never
+  // shows an undecoded frame
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        vids.current.forEach((v) => {
+          if (v && v.preload !== "auto") {
+            v.preload = "auto";
+            v.load();
+          }
+        });
+        io.disconnect();
+      },
+      { rootMargin: "100% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // the active clip plays; the previous one keeps its frame while it fades out
   useEffect(() => {
     vids.current.forEach((v, i) => {
       if (!v) return;
-      if (i === active) {
-        v.currentTime = 0;
-        v.play().catch(() => {});
-      } else v.pause();
+      if (i === active) v.play().catch(() => {});
+      else window.setTimeout(() => v.pause(), 900);
     });
   }, [active]);
 
@@ -107,7 +127,7 @@ export default function Made() {
                     muted
                     playsInline
                     loop
-                    preload={i === 0 ? "auto" : "metadata"}
+                    preload={i <= 1 ? "auto" : "none"}
                   />
                 ) : (
                   <img src={asset(s.image!)} alt={s.alt} loading="lazy" />

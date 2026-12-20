@@ -25,6 +25,7 @@ export default function Nav() {
             <span className="nav__short">Made</span>
           </a>
           <a href="#story">Story</a>
+          <a href="#winter">Winter</a>
           <a href="#shop">Shop</a>
           <a href="#kids">Kids</a>
           <a
