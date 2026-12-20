@@ -12,7 +12,7 @@ export default function WinterSets() {
   const [colorId, setColorId] = useState(WINTER_COLORS[0].id);
   const [pieceId, setPieceId] = useState<string>(WINTER_PIECES[0].id);
   const [size, setSize] = useState("M");
-  const [view, setView] = useState<"front" | "back" | number>("front");
+  const [view, setView] = useState<"front" | "back" | "pants" | number>("front");
   const { add, setOpen } = useCart();
 
   const color = WINTER_COLORS.find((c) => c.id === colorId)!;
@@ -52,6 +52,12 @@ export default function WinterSets() {
                   />
                   <img
                     className={`winter__shot${view === "back" ? " on" : ""}`}
+                    src={asset(c.topBack)}
+                    alt={`QezPes Winter Set ${c.top.toLowerCase()} in ${c.name}, back`}
+                    loading="lazy"
+                  />
+                  <img
+                    className={`winter__shot${view === "pants" ? " on" : ""}`}
                     src={asset(c.pants)}
                     alt={`QezPes Winter Set sweatpants in ${c.name}`}
                     loading="lazy"
@@ -73,6 +79,10 @@ export default function WinterSets() {
               <span>{color.top}</span>
             </button>
             <button className={view === "back" ? "on" : ""} onClick={() => setView("back")}>
+              <img src={asset(color.topBack)} alt="" />
+              <span>Back</span>
+            </button>
+            <button className={view === "pants" ? "on" : ""} onClick={() => setView("pants")}>
               <img src={asset(color.pants)} alt="" />
               <span>Pants</span>
             </button>

@@ -36,13 +36,13 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Seven colors",
     colorways: [
-      { id: "gentle", name: "Gentle", hex: "#f1ebe0", img: "/img/tee-gentle-1.jpg", front: "/img/products/signature-gentle-front.webp", ringed: true },
-      { id: "blush", name: "Blush", hex: "#c58a8f", img: "/img/tee-blush-1.jpg", front: "/img/products/signature-blush-front.webp" },
-      { id: "brownie", name: "Brownie", hex: "#462e24", img: "/img/tee-brownie-1.jpg", front: "/img/products/signature-brownie-front.webp" },
-      { id: "noir", name: "Noir", hex: "#211e1f", img: "/img/tee-noir-1.jpg", front: "/img/products/signature-noir-front.webp" },
-      { id: "navy", name: "Navy", hex: "#28304a", img: "/img/tee-navy-1.jpg", front: "/img/products/signature-navy-front.webp" },
-      { id: "radiant", name: "Radiant", hex: "#77202c", img: "/img/tee-radiant-1.jpg", front: "/img/products/signature-radiant-front.webp" },
-      { id: "brave", name: "Brave", hex: "#a6a3a8", img: "/img/tee-brave-1.jpg", front: "/img/products/signature-brave-front.webp" },
+      { id: "gentle", name: "Gentle", hex: "#f1ebe0", img: "/img/tee-gentle-1.jpg", front: "/img/products/signature-gentle-front.webp", back: "/img/products/signature-gentle-back.webp", ringed: true },
+      { id: "blush", name: "Blush", hex: "#c58a8f", img: "/img/tee-blush-1.jpg", front: "/img/products/signature-blush-front.webp", back: "/img/products/signature-blush-back.webp" },
+      { id: "brownie", name: "Brownie", hex: "#462e24", img: "/img/tee-brownie-1.jpg", front: "/img/products/signature-brownie-front.webp", back: "/img/products/signature-brownie-back.webp" },
+      { id: "noir", name: "Noir", hex: "#211e1f", img: "/img/tee-noir-1.jpg", front: "/img/products/signature-noir-front.webp", back: "/img/products/signature-noir-back.webp" },
+      { id: "navy", name: "Navy", hex: "#28304a", img: "/img/tee-navy-1.jpg", front: "/img/products/signature-navy-front.webp", back: "/img/products/signature-navy-back.webp" },
+      { id: "radiant", name: "Radiant", hex: "#77202c", img: "/img/tee-radiant-1.jpg", front: "/img/products/signature-radiant-front.webp", back: "/img/products/signature-radiant-back.webp" },
+      { id: "brave", name: "Brave", hex: "#a6a3a8", img: "/img/tee-brave-1.jpg", front: "/img/products/signature-brave-front.webp", back: "/img/products/signature-brave-back.webp" },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Embroidered",
     colorways: [
-      { id: "cherry", name: "Cherry", hex: "#ee8a84", img: "/img/tee-cherry-1.jpg", front: "/img/products/cherry-cherry-front.webp" },
+      { id: "cherry", name: "Cherry", hex: "#ee8a84", img: "/img/tee-cherry-1.jpg", front: "/img/products/cherry-cherry-front.webp", back: "/img/products/cherry-cherry-back.webp" },
     ],
   },
   {
@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Embroidered",
     colorways: [
-      { id: "ivory", name: "Ivory", hex: "#f4ede1", img: "/img/tee-selflove-1.jpg", front: "/img/products/selflove-ivory-front.webp", ringed: true },
+      { id: "ivory", name: "Ivory", hex: "#f4ede1", img: "/img/tee-selflove-1.jpg", front: "/img/products/selflove-ivory-front.webp", back: "/img/products/selflove-ivory-back.webp", ringed: true },
     ],
   },
   {
@@ -88,7 +88,7 @@ export const PRODUCTS: Product[] = [
     badge: "Limited drop",
     colorways: [
       { id: "wine", name: "Wine", hex: "#6e1423", img: "/img/valentine-qezkes-2.jpg", front: "/img/products/qezkes-wine-front.webp" },
-      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/valentine-duo-1.jpg", ringed: true },
+      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/valentine-duo-1.jpg", front: "/img/products/qezkes-ivory-front.webp", ringed: true },
     ],
   },
   {
@@ -154,7 +154,7 @@ export const PRODUCTS: Product[] = [
 
 // ——— QezPes Winter Sets (pre-sale Dec 2026) ———
 // Cloud / Papaya / Cherry tops are hoodies; Earl Grey Latte / Espresso are half-zips.
-export type WinterColor = Colorway & { top: "Hoodie" | "Half-zip"; emoji: string; piping: string; pants: string };
+export type WinterColor = Colorway & { top: "Hoodie" | "Half-zip"; emoji: string; piping: string; pants: string; topBack: string };
 
 const W = (id: string, name: string, hex: string, top: WinterColor["top"], emoji: string, piping: string, ringed = false): WinterColor => ({
   id,
@@ -167,6 +167,7 @@ const W = (id: string, name: string, hex: string, top: WinterColor["top"], emoji
   img: `/img/sets/${id}-1.jpg`,
   front: `/img/products/winter-${id}-top-front.webp`,
   pants: `/img/products/winter-${id}-pants-front.webp`,
+  topBack: `/img/products/winter-${id}-top-back.webp`,
 });
 
 export const WINTER_COLORS: WinterColor[] = [
