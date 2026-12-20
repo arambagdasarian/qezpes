@@ -161,7 +161,11 @@ export function CartDrawer() {
           )}
           {detailed.map((l, i) => (
             <div className="cart-item" key={`${l.productId}-${l.colorId}-${l.size}`}>
-              <img src={asset(l.color.img)} alt={`${l.product.name} in ${l.color.name}`} />
+              <img
+                src={asset(l.product.packshot && l.color.front ? l.color.front : l.color.img)}
+                className={l.product.packshot ? "studio" : undefined}
+                alt={`${l.product.name} in ${l.color.name}`}
+              />
               <div>
                 <div className="cart-item__name">{l.product.name}</div>
                 <div className="cart-item__meta">

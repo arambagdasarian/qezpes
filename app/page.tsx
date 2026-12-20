@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Story from "@/components/Story";
+import Made from "@/components/Made";
 import Shop from "@/components/Shop";
 import Kids from "@/components/Kids";
 import Values from "@/components/Values";
@@ -15,8 +16,9 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
-        <Story />
+        <Made />
         <Shop />
+        <Story />
         <Kids />
         <Values />
       </main>

@@ -3,8 +3,8 @@ import Reveal from "./Reveal";
 const VALUES = [
   {
     icon: "🪡",
-    title: "Embroidered in Yerevan",
-    text: "Stitched, not printed — every word is sewn to last.",
+    title: "Made in Yerevan",
+    text: "Cut, sewn, embroidered and hand-printed in Yerevan workshops — made to last.",
   },
   {
     icon: "🤍",

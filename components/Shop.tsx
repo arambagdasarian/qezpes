@@ -14,7 +14,7 @@ export default function Shop() {
             </h2>
           </div>
           <p className="section__note">
-            Every piece is oversized, unisex and embroidered — not printed. Free shipping across
+            Every piece is oversized and unisex, embroidered or hand-printed in Yerevan. Hover a tee to turn it around. Free shipping across
             Armenia; US orders ship from Los Angeles.
           </p>
         </Reveal>

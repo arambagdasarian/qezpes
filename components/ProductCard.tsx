@@ -5,31 +5,98 @@ import { AMD, USD, type Product } from "@/lib/products";
 import { asset } from "@/lib/asset";
 import { useCart } from "./cart";
 
+type View = "front" | "back" | "worn";
+
 export default function ProductCard({ product }: { product: Product }) {
   const [colorId, setColorId] = useState(product.colorways[0].id);
   const [size, setSize] = useState(product.sizes[0]);
+  // Pinned view chosen with the toggles (touch); hover previews the back.
+  const [view, setView] = useState<View>("front");
   const { add, setOpen } = useCart();
 
   const color = product.colorways.find((c) => c.id === colorId)!;
+  const hasTurn = Boolean(color.front && color.back);
 
   const addToBag = () => {
     add({ productId: product.id, colorId, size });
     setOpen(true);
   };
 
+  const views: View[] = product.packshot ? ["front", "back", "worn"] : ["front", "back"];
+  const label: Record<View, string> = product.packshot
+    ? { front: "Front", back: "Back", worn: "Worn" }
+    : { front: "1", back: "2", worn: "" };
+
   return (
     <article className="card">
-      <div className="card__media">
+      <div
+        className={`card__media${product.packshot ? " card__media--studio" : ""}`}
+        data-view={view}
+        data-turn={hasTurn ? "" : undefined}
+      >
         {product.badge && <span className="card__badge">{product.badge}</span>}
-        {product.colorways.map((c) => (
-          <img
-            key={c.id}
-            src={asset(c.img)}
-            alt={`${product.name} in ${c.name}`}
-            className={c.id === colorId ? "active" : undefined}
-            loading="lazy"
-          />
-        ))}
+        {product.colorways.map((c) => {
+          const active = c.id === colorId;
+          const front = c.front ?? c.img;
+          return (
+            <div key={c.id} className={`turn${active ? " active" : ""}`} aria-hidden={!active}>
+              <img
+                className="turn__face turn__face--front"
+                src={asset(front)}
+                alt={`${product.name} in ${c.name}, front`}
+                loading="lazy"
+                draggable={false}
+              />
+              {c.back && (
+                <img
+                  className="turn__face turn__face--back"
+                  src={asset(c.back)}
+                  alt={`${product.name} in ${c.name}, back`}
+                  loading="lazy"
+                  draggable={false}
+                />
+              )}
+              {product.packshot && (
+                <img
+                  className="turn__face turn__face--worn"
+                  src={asset(c.img)}
+                  alt={`${product.name} in ${c.name}, worn`}
+                  loading="lazy"
+                  draggable={false}
+                />
+              )}
+            </div>
+          );
+        })}
+        {hasTurn && (
+          <>
+            <span className="card__hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14">
+                <path
+                  d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {product.packshot ? "hover to turn" : "hover for more"}
+            </span>
+            <div className="views" role="group" aria-label="Choose view">
+              {views.map((v) => (
+                <button
+                  key={v}
+                  className={`views__btn${view === v ? " on" : ""}`}
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                >
+                  {label[v]}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
       <div className="card__body">
         <div>

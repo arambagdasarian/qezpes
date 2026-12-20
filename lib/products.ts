@@ -2,7 +2,9 @@ export type Colorway = {
   id: string;
   name: string;
   hex: string;
-  img: string;
+  img: string; // on-body photo
+  front?: string; // studio packshot, front
+  back?: string; // studio packshot, back (shown on hover)
   ringed?: boolean; // light swatch that needs an outline
 };
 
@@ -17,11 +19,13 @@ export type Product = {
   colorways: Colorway[];
   badge?: string;
   wide?: boolean;
+  packshot?: boolean; // front/back are studio cut-outs (vs. lifestyle photos)
 };
 
 export const PRODUCTS: Product[] = [
   {
     id: "signature-tee",
+    packshot: true,
     name: "The Signature Tee",
     hy: "«Քեզ Պես» շապիկ",
     blurb:
@@ -31,17 +35,18 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Seven colors",
     colorways: [
-      { id: "gentle", name: "Gentle", hex: "#f1ebe0", img: "/img/tee-gentle-1.jpg", ringed: true },
-      { id: "blush", name: "Blush", hex: "#c58a8f", img: "/img/tee-blush-1.jpg" },
-      { id: "brownie", name: "Brownie", hex: "#462e24", img: "/img/tee-brownie-1.jpg" },
-      { id: "noir", name: "Noir", hex: "#211e1f", img: "/img/tee-noir-1.jpg" },
-      { id: "navy", name: "Navy", hex: "#28304a", img: "/img/tee-navy-1.jpg" },
-      { id: "radiant", name: "Radiant", hex: "#77202c", img: "/img/tee-radiant-1.jpg" },
-      { id: "brave", name: "Brave", hex: "#a6a3a8", img: "/img/tee-brave-1.jpg" },
+      { id: "gentle", name: "Gentle", hex: "#f1ebe0", img: "/img/tee-gentle-1.jpg", front: "/img/products/signature-gentle-front.webp", back: "/img/products/signature-gentle-back.webp", ringed: true },
+      { id: "blush", name: "Blush", hex: "#c58a8f", img: "/img/tee-blush-1.jpg", front: "/img/products/signature-blush-front.webp", back: "/img/products/signature-blush-back.webp" },
+      { id: "brownie", name: "Brownie", hex: "#462e24", img: "/img/tee-brownie-1.jpg", front: "/img/products/signature-brownie-front.webp", back: "/img/products/signature-brownie-back.webp" },
+      { id: "noir", name: "Noir", hex: "#211e1f", img: "/img/tee-noir-1.jpg", front: "/img/products/signature-noir-front.webp", back: "/img/products/signature-noir-back.webp" },
+      { id: "navy", name: "Navy", hex: "#28304a", img: "/img/tee-navy-1.jpg", front: "/img/products/signature-navy-front.webp", back: "/img/products/signature-navy-back.webp" },
+      { id: "radiant", name: "Radiant", hex: "#77202c", img: "/img/tee-radiant-1.jpg", front: "/img/products/signature-radiant-front.webp", back: "/img/products/signature-radiant-back.webp" },
+      { id: "brave", name: "Brave", hex: "#a6a3a8", img: "/img/tee-brave-1.jpg", front: "/img/products/signature-brave-front.webp", back: "/img/products/signature-brave-back.webp" },
     ],
   },
   {
     id: "cherry-tee",
+    packshot: true,
     name: "Cherry on Top",
     hy: "բալային էներգիա",
     blurb:
@@ -51,11 +56,12 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Embroidered",
     colorways: [
-      { id: "cherry", name: "Cherry", hex: "#ee8a84", img: "/img/tee-cherry-1.jpg" },
+      { id: "cherry", name: "Cherry", hex: "#ee8a84", img: "/img/tee-cherry-1.jpg", front: "/img/products/cherry-cherry-front.webp", back: "/img/products/cherry-cherry-back.webp" },
     ],
   },
   {
     id: "selflove-tee",
+    packshot: true,
     name: "Self-Love",
     hy: "սերը սկսվում է ինձնից",
     blurb:
@@ -65,11 +71,12 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Embroidered",
     colorways: [
-      { id: "ivory", name: "Ivory", hex: "#f4ede1", img: "/img/tee-selflove-1.jpg", ringed: true },
+      { id: "ivory", name: "Ivory", hex: "#f4ede1", img: "/img/tee-selflove-1.jpg", front: "/img/products/selflove-ivory-front.webp", back: "/img/products/selflove-ivory-back.webp", ringed: true },
     ],
   },
   {
     id: "qez-kes",
+    packshot: true,
     name: "Qez Kes — the matching tee",
     hy: "«Քեզ Կես» — քո կեսի հետ",
     blurb:
@@ -79,12 +86,13 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "Limited drop",
     colorways: [
-      { id: "wine", name: "Wine", hex: "#6e1423", img: "/img/valentine-qezkes-2.jpg" },
-      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/valentine-duo-1.jpg", ringed: true },
+      { id: "wine", name: "Wine", hex: "#6e1423", img: "/img/valentine-qezkes-2.jpg", front: "/img/products/qezkes-wine-front.webp", back: "/img/products/qezkes-wine-back.webp" },
+      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/valentine-duo-1.jpg", front: "/img/products/qezkes-ivory-front.webp", back: "/img/products/qezkes-ivory-back.webp", ringed: true },
     ],
   },
   {
     id: "strong-tee",
+    packshot: true,
     name: "Strong",
     hy: "«քեզ պես ուժեղ»",
     blurb:
@@ -93,7 +101,7 @@ export const PRODUCTS: Product[] = [
     priceUsd: 4900,
     sizes: ["S–M", "L–XL"],
     colorways: [
-      { id: "stone", name: "Stone", hex: "#aba9ae", img: "/img/tee-strong-1.jpg" },
+      { id: "stone", name: "Stone", hex: "#aba9ae", img: "/img/tee-strong-1.jpg", front: "/img/products/strong-stone-front.webp", back: "/img/products/strong-stone-back.webp" },
     ],
   },
   {
@@ -107,7 +115,7 @@ export const PRODUCTS: Product[] = [
     sizes: ["S–M", "L–XL"],
     badge: "First drop",
     colorways: [
-      { id: "cloud", name: "Cloud", hex: "#f5f2ea", img: "/img/hoodie-ser-1.jpg", ringed: true },
+      { id: "cloud", name: "Cloud", hex: "#f5f2ea", img: "/img/hoodie-ser-1.jpg", front: "/img/hoodie-ser-2.jpg", back: "/img/hoodie-ser-1.jpg", ringed: true },
     ],
   },
   {
@@ -121,8 +129,8 @@ export const PRODUCTS: Product[] = [
     sizes: ["One size"],
     badge: "New",
     colorways: [
-      { id: "gentle", name: "Gentle", hex: "#f6f3ec", img: "/img/panama-gentle-1.jpg", ringed: true },
-      { id: "navy", name: "Navy", hex: "#2a3148", img: "/img/panama-navy-1.jpg" },
+      { id: "gentle", name: "Gentle", hex: "#f6f3ec", img: "/img/panama-gentle-1.jpg", front: "/img/panama-gentle-1.jpg", back: "/img/panama-gentle-2.jpg", ringed: true },
+      { id: "navy", name: "Navy", hex: "#2a3148", img: "/img/panama-navy-1.jpg", front: "/img/panama-navy-1.jpg", back: "/img/panama-navy-2.jpg" },
     ],
   },
   {
@@ -136,8 +144,8 @@ export const PRODUCTS: Product[] = [
     sizes: ["3–7", "8–12", "12–16"],
     badge: "Kids · new",
     colorways: [
-      { id: "wine", name: "Wine", hex: "#6e1423", img: "/img/kids-collection-1.jpg" },
-      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/kids-collection-2.jpg", ringed: true },
+      { id: "wine", name: "Wine", hex: "#6e1423", img: "/img/kids-collection-1.jpg", front: "/img/kids-collection-1.jpg", back: "/img/kids-collection-2.jpg" },
+      { id: "ivory", name: "Ivory", hex: "#f5eee3", img: "/img/kids-collection-2.jpg", front: "/img/kids-collection-2.jpg", back: "/img/kids-collection-1.jpg", ringed: true },
     ],
   },
 ];
