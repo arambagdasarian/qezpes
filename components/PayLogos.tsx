@@ -1,57 +1,48 @@
 // Colour acceptance marks for the cards taken through Ameriabank vPOS
 // (Ameriabank Internet Acquiring Terms §4.10.11: colour logos are required).
-// Drawn inline so they stay crisp; swap for the bank's official artwork if
-// Ameriabank supplies a logo kit.
+// Artwork: the Visa brand mark (2021) and the Mastercard symbol (2019), as
+// published by the card schemes, and ArCa's current wordmark from arca.am.
+// Each sits unaltered, at its own proportions, on a white card.
+
+const Card = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <svg viewBox="0 0 64 40" role="img" aria-label={label}>
+    <rect width="64" height="40" rx="6" fill="#fff" />
+    {children}
+  </svg>
+);
 
 export function VisaLogo() {
   return (
-    <svg viewBox="0 0 64 40" role="img" aria-label="Visa">
-      <rect width="64" height="40" rx="6" fill="#fff" />
-      <text
-        x="32"
-        y="27.5"
-        textAnchor="middle"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="19"
-        fontWeight="900"
-        fontStyle="italic"
-        letterSpacing="-0.5"
-        fill="#1a1f71"
-      >
-        VISA
-      </text>
-      <path d="M12 31.5h40" stroke="#f7b600" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
+    <Card label="Visa">
+      <svg x="11" y="13.5" width="42" height="13.64" viewBox="0 0 1000 324.68">
+        <path fill="#1434cb" d="m651.19.5c-70.93,0-134.32,36.77-134.32,104.69,0,77.9,112.42,83.28,112.42,122.42,0,16.48-18.88,31.23-51.14,31.23-45.77,0-79.98-20.61-79.98-20.61l-14.64,68.55s39.41,17.41,91.73,17.41c77.55,0,138.58-38.57,138.58-107.66,0-82.32-112.89-87.54-112.89-123.86,0-12.91,15.5-27.05,47.66-27.05,36.29,0,65.89,14.99,65.89,14.99l14.33-66.2S696.61.5,651.18.5h0ZM2.22,5.5L.5,15.49s29.84,5.46,56.72,16.36c34.61,12.49,37.07,19.77,42.9,42.35l63.51,244.83h85.14L379.93,5.5h-84.94l-84.28,213.17-34.39-180.7c-3.15-20.68-19.13-32.48-38.68-32.48,0,0-135.41,0-135.41,0Zm411.87,0l-66.63,313.53h81L494.85,5.5h-80.76Zm451.76,0c-19.53,0-29.88,10.46-37.47,28.73l-118.67,284.8h84.94l16.43-47.47h103.48l9.99,47.47h74.95L934.12,5.5h-68.27Zm11.05,84.71l25.18,117.65h-67.45l42.28-117.65h0Z"/>
+      </svg>
+    </Card>
   );
 }
 
 export function MastercardLogo() {
   return (
-    <svg viewBox="0 0 64 40" role="img" aria-label="Mastercard">
-      <rect width="64" height="40" rx="6" fill="#fff" />
-      <circle cx="26" cy="20" r="11" fill="#eb001b" />
-      <circle cx="38" cy="20" r="11" fill="#f79e1b" />
-      <path d="M32 10.8a11 11 0 0 1 0 18.4 11 11 0 0 1 0-18.4z" fill="#ff5f00" />
-    </svg>
+    <Card label="Mastercard">
+      <svg x="15" y="9.5" width="34" height="21.01" viewBox="0 0 1000 618">
+        <path fill="#EB001B" d="m308,0a309,309 0 1,0 2,0z"/>
+        <path fill="#F79E1B" d="m690,0a309,309 0 1,0 2,0z"/>
+        <path fill="#FF5F00" d="m500,66a309,309 0 0,0 0,486 309,309 0 0,0 0-486"/>
+      </svg>
+    </Card>
   );
 }
 
 export function ArcaLogo() {
   return (
-    <svg viewBox="0 0 64 40" role="img" aria-label="ArCa">
-      <rect width="64" height="40" rx="6" fill="#fff" />
-      <text
-        x="32"
-        y="26.5"
-        textAnchor="middle"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="17"
-        fontWeight="800"
-        fill="#003d7c"
-      >
-        Ar<tspan fill="#e30613">C</tspan>a
-      </text>
-    </svg>
+    <Card label="ArCa">
+      <svg x="10" y="14.45" width="44" height="11.09" viewBox="0 0 119 30" fill="none">
+        <path d="M0.956505 0.0987031V9.74558H18.7238C15.5803 10.0658 14.6703 10.2579 11.927 10.9224C11.6868 10.9811 9.7948 11.5309 9.5653 11.6029C-0.61261 14.8719 0.0171841 20.7214 0.0038413 22.0023C-0.00683297 23.1231 1.16735 29.8105 8.7274 30C12.909 29.8372 14.8784 27.3261 15.8231 25.7169C12.9891 27.2674 10.2832 25.4207 9.50393 23.8223C7.79338 20.3211 10.3259 16.7452 13.6269 14.6371C17.4723 12.1766 20.2182 12.1393 20.2449 12.1393V29.1114H29.8918V9.37731C29.8918 4.28569 25.7688 0.152084 20.6745 0.141409L0.951195 0.101374L0.956505 0.0987031Z" fill="#243BE2"/>
+        <path d="M89.2114 0.0987031V9.74558H106.979C103.835 10.0658 102.925 10.2579 100.182 10.9224C99.9417 10.9811 98.0497 11.5309 97.8202 11.6029C87.6423 14.8719 88.2721 20.7214 88.2614 22.0023C88.2507 23.1231 89.4249 29.8105 96.985 30C101.167 29.8372 103.136 27.3261 104.081 25.7169C101.249 27.2674 98.5407 25.4207 97.7615 23.8223C96.0509 20.3211 98.5834 16.7452 101.884 14.6371C105.73 12.1766 108.476 12.1393 108.502 12.1393V29.1114H118.149V9.37731C118.149 4.28569 114.026 0.152084 108.932 0.141409L89.2088 0.101374L89.2114 0.0987031Z" fill="#ADF233"/>
+        <path d="M47.4136 2.93806C45.9939 4.83274 45.132 7.73347 44.8304 11.6429H44.5075V0.0987031H34.842V28.9779H44.5075V17.2576C44.5075 12.681 46.7438 9.65484 51.219 9.65484H59.0886V0.0987031H53.1537C50.744 0.0987031 48.8306 1.04605 47.4109 2.93806" fill="#243BE2"/>
+        <path d="M70.4513 14.5197C70.4513 17.2043 72.6288 19.3818 75.3134 19.3818H84.8749V29.0367H75.0759C67.1903 29.0367 60.7964 22.6428 60.7964 14.7572V14.2795C60.7964 6.39389 67.1903 0 75.0759 0H84.8749V9.65487H75.3134C72.6288 9.65487 70.4513 11.8324 70.4513 14.517" fill="#243BE2"/>
+      </svg>
+    </Card>
   );
 }
 
