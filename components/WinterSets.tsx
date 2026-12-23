@@ -5,6 +5,8 @@ import { AMD, WINTER_COLORS, WINTER_PIECES } from "@/lib/products";
 import { asset } from "@/lib/asset";
 import { useCart } from "./cart";
 import Reveal from "./Reveal";
+import { useLang } from "@/lib/i18n";
+import { t } from "@/lib/copy";
 
 const PHOTOS: Record<string, number> = { cherry: 4, papaya: 4, cloud: 4, earlgrey: 5, espresso: 4 };
 
@@ -14,9 +16,17 @@ export default function WinterSets() {
   const [size, setSize] = useState("M");
   const [view, setView] = useState<"front" | "back" | "pants" | number>("front");
   const { add, setOpen } = useCart();
+  const c = t(useLang()).winter;
 
   const color = WINTER_COLORS.find((c) => c.id === colorId)!;
   const piece = WINTER_PIECES.find((p) => p.id === pieceId)!;
+  const topName = c.top[color.top] ?? color.top;
+  const pieceText = (id: string) =>
+    id === "winter-set"
+      ? { name: c.fullSet, note: c.fullNote }
+      : id === "winter-top"
+        ? { name: topName, note: c.topNote }
+        : { name: c.pantsLabel, note: c.pantsNote };
   const photos = Array.from({ length: PHOTOS[color.id] }, (_, i) => `/img/sets/${color.id}-${i + 1}.jpg`);
 
   const pick = (id: string) => {
@@ -40,7 +50,7 @@ export default function WinterSets() {
           <div
             className={`winter__media${typeof view === "number" ? "" : " winter__media--studio"}`}
           >
-            <span className="card__badge">New</span>
+            <span className="card__badge">{c.badge}</span>
             {WINTER_COLORS.map((c) => {
               const on = c.id === colorId;
               return (
@@ -67,24 +77,24 @@ export default function WinterSets() {
               );
             })}
             {typeof view === "number" && (
-              <img key={photos[view]} className="winter__photo" src={asset(photos[view])} alt={`${color.name} set, worn`} />
+              <img key={photos[view]} className="winter__photo" src={asset(photos[view])} alt={`${color.name} — ${c.worn}`} />
             )}
             {typeof view !== "number" && (
-              <span className="card__hint" aria-hidden="true">hover to see it on</span>
+              <span className="card__hint" aria-hidden="true">{c.hover}</span>
             )}
           </div>
-          <div className="winter__thumbs" role="group" aria-label="Views">
+          <div className="winter__thumbs" role="group" aria-label={c.views}>
             <button className={view === "front" ? "on" : ""} onClick={() => setView("front")}>
               <img src={asset(color.front!)} alt="" />
-              <span>{color.top}</span>
+              <span>{topName}</span>
             </button>
             <button className={view === "back" ? "on" : ""} onClick={() => setView("back")}>
               <img src={asset(color.topBack)} alt="" />
-              <span>Back</span>
+              <span>{c.back}</span>
             </button>
             <button className={view === "pants" ? "on" : ""} onClick={() => setView("pants")}>
               <img src={asset(color.pants)} alt="" />
-              <span>Pants</span>
+              <span>{c.pants}</span>
             </button>
             {photos.map((p, i) => (
               <button key={p} className={view === i ? "on" : ""} onClick={() => setView(i)}>
@@ -95,16 +105,16 @@ export default function WinterSets() {
         </Reveal>
 
         <Reveal className="winter__info" delay={0.1}>
-          <span className="section__kicker">Նոր · QezPes Winter Sets</span>
+          <span className="section__kicker">{c.kicker}</span>
           <h2 className="winter__title">
-            The softest thing <em>we&rsquo;ve ever made.</em>
+            {c.titleA}
+            <em>{c.titleEm}</em>
           </h2>
           <p className="winter__lead">
-            Soft fleece hoodies, half-zips and wide-leg sweatpants with a piped seam down every
-            sleeve and leg — wear them together or apart.
+            {c.lead}
           </p>
 
-          <div className="winter__colors" role="group" aria-label="Set colors">
+          <div className="winter__colors" role="group" aria-label={c.setColors}>
             {WINTER_COLORS.map((c) => (
               <button
                 key={c.id}
@@ -118,10 +128,10 @@ export default function WinterSets() {
             ))}
           </div>
           <p className="winter__meta">
-            {color.emoji} {color.name}: {color.top.toLowerCase()} + sweatpants, {color.piping}
+            {color.emoji} {c.meta(color.name, topName, c.piping(color.piping))}
           </p>
 
-          <div className="winter__pieces" role="group" aria-label="What you're buying">
+          <div className="winter__pieces" role="group" aria-label={c.pieces}>
             {WINTER_PIECES.map((p) => (
               <button
                 key={p.id}
@@ -129,28 +139,28 @@ export default function WinterSets() {
                 onClick={() => setPieceId(p.id)}
                 aria-pressed={p.id === pieceId}
               >
-                <span className="winter__piece-name">{p.id === "winter-top" ? color.top : p.label}</span>
-                <span className="winter__piece-note">{p.id === "winter-top" ? "on its own" : p.note}</span>
+                <span className="winter__piece-name">{pieceText(p.id).name}</span>
+                <span className="winter__piece-note">{pieceText(p.id).note}</span>
                 <span className="winter__piece-price">{AMD(p.priceAmd)}</span>
               </button>
             ))}
           </div>
 
           <div className="winter__row">
-            <div className="sizes" role="group" aria-label="Size">
+            <div className="sizes" role="group" aria-label={c.size}>
               {["S", "M", "L"].map((s) => (
                 <button key={s} className={`size${s === size ? " selected" : ""}`} onClick={() => setSize(s)} aria-pressed={s === size}>
                   {s}
                 </button>
               ))}
             </div>
-            <span className="winter__fit">Fit: regular to oversized</span>
+            <span className="winter__fit">{c.fit}</span>
           </div>
 
           <div className="winter__buy">
             <span className="winter__price">{AMD(piece.priceAmd)}</span>
             <button className="btn btn--primary" onClick={addToBag}>
-              Add {piece.id === "winter-set" ? "the set" : color.top === "Hoodie" && piece.id === "winter-top" ? "the hoodie" : piece.id === "winter-top" ? "the half-zip" : "the sweatpants"} to bag
+              {piece.id === "winter-set" ? c.addSet : piece.id === "winter-pants" ? c.addPants : color.top === "Hoodie" ? c.addHoodie : c.addHalfZip}
             </button>
           </div>
         </Reveal>

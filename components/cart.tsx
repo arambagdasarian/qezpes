@@ -10,7 +10,13 @@ import {
   useState,
 } from "react";
 import { AMD, USD, PRODUCTS } from "@/lib/products";
+import Link from "next/link";
 import { asset } from "@/lib/asset";
+import { useLang } from "@/lib/i18n";
+import { t } from "@/lib/copy";
+import { localePath } from "@/lib/lang";
+import { BUSINESS } from "@/lib/site";
+import PayLogos from "./PayLogos";
 
 export type CartLine = {
   productId: string;
@@ -42,6 +48,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const lang = useLang();
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -73,10 +80,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       return [...prev, { ...line, qty: 1 }];
     });
     const p = PRODUCTS.find((p) => p.id === line.productId);
-    setToast(`${p?.name ?? "Item"} is in your bag 🩷`);
+    setToast(t(lang).cart.added(p?.name ?? "QezPes"));
     if (toastTimer.current) clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 2400);
-  }, []);
+  }, [lang]);
 
   const setQty = useCallback((i: number, qty: number) => {
     setLines((prev) => {
@@ -103,6 +110,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 export function CartDrawer() {
   const { lines, open, setOpen, setQty, remove, toast } = useCart();
   const [copied, setCopied] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const lang = useLang();
+  const c = t(lang).cart;
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -125,17 +136,30 @@ export function CartDrawer() {
 
   // Card payments arrive with the Ameriabank vPOS integration; until then,
   // orders go through Instagram DM with the bag contents pre-copied.
-  const orderViaDM = async () => {
+  const orderText = () => {
     const summary = detailed
       .map((l) => `• ${l.product.name} — ${l.color.name} / ${l.size} × ${l.qty}`)
       .join("\n");
-    const text = `Hi QezPes 🩷 I'd like to order:\n${summary}\nTotal: ${AMD(totalAmd)}${usdKnown ? ` (${USD(totalUsd)})` : ""}`;
+    return `${c.dmHello}\n${summary}\n${c.dmTotal}: ${AMD(totalAmd)}${usdKnown ? ` (${USD(totalUsd)})` : ""}`;
+  };
+  const ready = () => {
+    if (agreed) return true;
+    setNudge(true);
+    return false;
+  };
+  const orderViaDM = async () => {
+    if (!ready()) return;
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(orderText());
       setCopied(true);
     } catch {}
     window.open("https://ig.me/m/qezpes", "_blank", "noopener");
   };
+  const orderByEmail = () => {
+    if (!ready()) return;
+    window.location.href = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(c.emailSubject)}&body=${encodeURIComponent(orderText())}`;
+  };
+  const page = (slug: string) => localePath(lang, `/${slug}`);
 
   return (
     <>
@@ -144,10 +168,10 @@ export function CartDrawer() {
         onClick={() => setOpen(false)}
         aria-hidden="true"
       />
-      <aside className={`cart${open ? " open" : ""}`} aria-label="Shopping bag" aria-hidden={!open}>
+      <aside className={`cart${open ? " open" : ""}`} aria-label={c.title} aria-hidden={!open}>
         <div className="cart__head">
-          <span className="cart__title">Your bag</span>
-          <button className="cart__close" onClick={() => setOpen(false)} aria-label="Close bag">
+          <span className="cart__title">{c.title}</span>
+          <button className="cart__close" onClick={() => setOpen(false)} aria-label={c.close}>
             ✕
           </button>
         </div>
@@ -155,9 +179,9 @@ export function CartDrawer() {
         <div className="cart__items">
           {detailed.length === 0 && (
             <p className="cart__empty">
-              Your bag is empty — it deserves something soft.
+              {c.emptyA}
               <br />
-              Pick a color below. 🎀
+              {c.emptyB}
             </p>
           )}
           {detailed.map((l, i) => (
@@ -173,11 +197,11 @@ export function CartDrawer() {
                   {l.color.name} · {l.size}
                 </div>
                 <div className="qty">
-                  <button onClick={() => setQty(i, l.qty - 1)} aria-label="Decrease quantity">
+                  <button onClick={() => setQty(i, l.qty - 1)} aria-label={c.dec}>
                     −
                   </button>
                   <span>{l.qty}</span>
-                  <button onClick={() => setQty(i, l.qty + 1)} aria-label="Increase quantity">
+                  <button onClick={() => setQty(i, l.qty + 1)} aria-label={c.inc}>
                     +
                   </button>
                 </div>
@@ -185,7 +209,7 @@ export function CartDrawer() {
               <div>
                 <div className="cart-item__price">{AMD(l.product.priceAmd * l.qty)}</div>
                 <button className="cart-item__remove" onClick={() => remove(i)}>
-                  remove
+                  {c.remove}
                 </button>
               </div>
             </div>
@@ -195,36 +219,62 @@ export function CartDrawer() {
         <div className="cart__foot">
           {copied && (
             <div className="cart__error" role="status">
-              Your order summary is copied 💌 — paste it in the Instagram chat and we&rsquo;ll
-              take it from there.
+              {c.copied}
             </div>
           )}
           <div className="cart__total">
             <span>
-              Total
-              {usdKnown && totalUsd > 0 && <small>{USD(totalUsd)} in the US</small>}
+              {c.total}
+              {usdKnown && totalUsd > 0 && (
+                <small>
+                  {USD(totalUsd)} {c.inUs}
+                </small>
+              )}
             </span>
             <span>{AMD(totalAmd)}</span>
           </div>
-          <button
-            className="btn btn--primary cart__checkout"
-            onClick={orderViaDM}
-            disabled={detailed.length === 0}
-          >
-            Order via Instagram DM
-          </button>
-          <p className="cart__hint">
-            Card payments are coming soon — for now we confirm every order personally on{" "}
-            <a
-              href="https://www.instagram.com/qezpes/"
-              target="_blank"
-              rel="noreferrer"
-              style={{ textDecoration: "underline" }}
+          <label className={`cart__agree${nudge && !agreed ? " nudge" : ""}`}>
+            <input
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => {
+                setAgreed(e.target.checked);
+                setNudge(false);
+              }}
+            />
+            <span>
+              {c.agreeA}
+              <Link href={page("terms")}>{c.terms}</Link>
+              {c.agreeB}
+              <Link href={page("delivery")}>{c.delivery}</Link>
+              {c.agreeC}
+              <Link href={page("returns")}>{c.returns}</Link>
+              {c.agreeD}
+            </span>
+          </label>
+          {nudge && !agreed && (
+            <div className="cart__error" role="alert">
+              {c.agreeNeeded}
+            </div>
+          )}
+          <div className="cart__actions">
+            <button
+              className="btn btn--primary cart__checkout"
+              onClick={orderViaDM}
+              disabled={detailed.length === 0}
             >
-              @qezpes
-            </a>{" "}
-            🎀
-          </p>
+              {c.orderDm}
+            </button>
+            <button
+              className="btn cart__email"
+              onClick={orderByEmail}
+              disabled={detailed.length === 0}
+            >
+              {c.orderEmail}
+            </button>
+          </div>
+          <p className="cart__hint">{c.hint}</p>
+          <PayLogos className="cart__pay" />
         </div>
       </aside>
       <div className={`toast${toast ? " show" : ""}`} role="status">

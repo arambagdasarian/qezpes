@@ -28,7 +28,8 @@ const sansArmenian = Noto_Sans_Armenian({
 export const metadata: Metadata = {
   title: "QezPes · Քեզ Պես — made in Armenia with self-love",
   description:
-    "Oversized embroidered tees and hoodies from Yerevan that remind you: you are enough. Ships in Armenia and to the US.",
+    "Oversized embroidered tees and hoodies from Armenia that remind you: you are enough. Delivered to your door across Armenia.",
+  alternates: { languages: { en: "/", hy: "/hy" } },
   openGraph: {
     title: "QezPes · Քեզ Պես",
     description: "Made in Armenia with self-love. There's only one like you.",
@@ -44,7 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html:
+              "document.documentElement.classList.add('js');if(/^\\/(?:[^/]+\\/)?hy(\\/|$)/.test(location.pathname))document.documentElement.lang='hy'",
           }}
         />
         {children}

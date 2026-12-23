@@ -1,7 +1,10 @@
 import Reveal from "./Reveal";
 import { asset } from "@/lib/asset";
+import { t } from "@/lib/copy";
+import type { Lang } from "@/lib/lang";
 
-export default function Kids() {
+export default function Kids({ lang }: { lang: Lang }) {
+  const c = t(lang).kids;
   return (
     <section className="kids section" id="kids">
       <div className="wrap kids__grid">
@@ -9,7 +12,7 @@ export default function Kids() {
           <figure className="kids__media">
             <img
               src={asset("/img/kids-collection-1.jpg")}
-              alt="Two kids in matching QezPes tees and shorts"
+              alt={c.alt}
               loading="lazy"
             />
           </figure>
@@ -17,15 +20,15 @@ export default function Kids() {
         <Reveal delay={0.12}>
           <span className="section__kicker">QezPes Mini</span>
           <h2 className="kids__title">
-            QezPes, <em>but make it mini.</em>
+            {c.titleA}
+            <em>{c.titleEm}</em>
           </h2>
           <p className="kids__copy">
-            Tiny tees and shorts for ages 3–15 — so the littlest ones hear it early: դու բավարար
-            ես.
+            {c.copy}
           </p>
           <div className="hero__ctas">
             <a className="btn btn--primary" href="#shop">
-              Shop the mini set
+              {c.cta}
             </a>
           </div>
         </Reveal>

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { AMD, USD, type Product } from "@/lib/products";
 import { asset } from "@/lib/asset";
 import { useCart } from "./cart";
+import { useLang } from "@/lib/i18n";
+import { t } from "@/lib/copy";
 
 type View = "front" | "back" | "worn";
 
@@ -13,6 +15,10 @@ export default function ProductCard({ product }: { product: Product }) {
   // Pinned view chosen with the toggles (touch); hover previews the back.
   const [view, setView] = useState<View>("front");
   const { add, setOpen } = useCart();
+  const lang = useLang();
+  const c = t(lang).card;
+  const blurb = lang === "hy" && product.blurbHy ? product.blurbHy : product.blurb;
+  const badge = lang === "hy" && product.badgeHy ? product.badgeHy : product.badge;
 
   const color = product.colorways.find((c) => c.id === colorId)!;
   const hasTurn = Boolean(color.front && color.back);
@@ -31,7 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
       ? ["front", "back", "worn"]
       : ["front", "worn"];
   const label: Record<View, string> = product.packshot
-    ? { front: "Front", back: "Back", worn: "Worn" }
+    ? { front: c.front, back: c.back, worn: c.worn }
     : { front: "1", back: "2", worn: "" };
 
   return (
@@ -42,7 +48,7 @@ export default function ProductCard({ product }: { product: Product }) {
         data-turn={hasTurn ? "" : undefined}
         data-worn-hover={wornHover ? "" : undefined}
       >
-        {product.badge && <span className="card__badge">{product.badge}</span>}
+        {badge && <span className="card__badge">{badge}</span>}
         {product.colorways.map((c) => {
           const active = c.id === colorId;
           const front = c.front ?? c.img;
@@ -89,9 +95,9 @@ export default function ProductCard({ product }: { product: Product }) {
                   strokeLinejoin="round"
                 />
               </svg>
-              {hasTurn && product.packshot ? "hover to turn" : wornHover ? "hover to see it on" : "hover for more"}
+              {hasTurn && product.packshot ? c.hoverTurn : wornHover ? c.hoverOn : c.hoverMore}
             </span>
-            <div className="views" role="group" aria-label="Choose view">
+            <div className="views" role="group" aria-label={c.chooseView}>
               {views.map((v) => (
                 <button
                   key={v}
@@ -111,11 +117,11 @@ export default function ProductCard({ product }: { product: Product }) {
           <h3 className="card__name">{product.name}</h3>
           <div className="card__hy">{product.hy}</div>
         </div>
-        <p className="card__blurb">{product.blurb}</p>
+        <p className="card__blurb">{blurb}</p>
 
         {product.colorways.length > 1 ? (
           <div className="card__row">
-            <div className="swatches" role="group" aria-label={`${product.name} colors`}>
+            <div className="swatches" role="group" aria-label={`${product.name} ${c.colors}`}>
               {product.colorways.map((c) => (
                 <button
                   key={c.id}
@@ -133,12 +139,12 @@ export default function ProductCard({ product }: { product: Product }) {
         ) : (
           <div className="card__row">
             <span className="swatch__name" style={{ textAlign: "left" }}>
-              One color: {color.name}
+              {c.oneColor}: {color.name}
             </span>
           </div>
         )}
 
-        <div className="sizes" role="group" aria-label={`${product.name} sizes`}>
+        <div className="sizes" role="group" aria-label={`${product.name} ${c.sizes}`}>
           {product.sizes.map((s) => (
             <button
               key={s}
@@ -155,11 +161,11 @@ export default function ProductCard({ product }: { product: Product }) {
           <div className="price">
             <span className="price__amd">{AMD(product.priceAmd)}</span>
             {product.priceUsd ? (
-              <span className="price__usd">{USD(product.priceUsd)} in the US</span>
+              <span className="price__usd">{USD(product.priceUsd)} {c.inUs}</span>
             ) : null}
           </div>
           <button className="add" onClick={addToBag}>
-            Add to bag
+            {c.add}
           </button>
         </div>
       </div>

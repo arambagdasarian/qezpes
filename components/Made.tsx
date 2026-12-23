@@ -3,12 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 import { MADE_STEPS } from "@/lib/media";
+import { useLang } from "@/lib/i18n";
+import { t } from "@/lib/copy";
 
 /**
  * “How it's made” — a scroll-told sequence. The media frame stays pinned
  * while each step scrolls past; a thread on the left is stitched as you go.
  */
 export default function Made() {
+  const lang = useLang();
+  const c = t(lang).made;
+  const hy = lang === "hy";
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const section = useRef<HTMLElement>(null);
@@ -105,9 +110,11 @@ export default function Made() {
   return (
     <section className="made" id="made" ref={section}>
       <div className="wrap made__intro">
-        <span className="section__kicker">Ինչպես ենք ստեղծում · how it&rsquo;s made</span>
+        <span className="section__kicker">{c.kicker}</span>
         <h2 className="made__title">
-          From a sketch in Yerevan <span className="hy">մինչև քո դուռը</span> — to your door.
+          {c.titleA}
+          <span className="hy">{c.titleHy}</span>
+          {c.titleB}
         </h2>
         <StitchedMark />
       </div>
@@ -165,11 +172,17 @@ export default function Made() {
               className={`made__step${i === active ? " on" : ""}${i < active ? " past" : ""}`}
             >
               <span className="made__num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="made__where">{s.where}</span>
+              <span className="made__where">{hy ? s.whereHy : s.where}</span>
               <h3>
-                {s.title} <span className="hy">{s.hy}</span>
+                {hy ? (
+                  s.titleHy
+                ) : (
+                  <>
+                    {s.title} <span className="hy">{s.hy}</span>
+                  </>
+                )}
               </h3>
-              <p>{s.text}</p>
+              <p>{hy ? s.textHy : s.text}</p>
               {/* phones: media sits inline with each step */}
               <figure className="made__inline">
                 {s.video ? (

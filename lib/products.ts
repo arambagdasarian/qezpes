@@ -13,6 +13,8 @@ export type Product = {
   name: string;
   hy: string; // Armenian name / line
   blurb: string;
+  blurbHy?: string; // Armenian description
+  badgeHy?: string;
   priceAmd: number;
   priceUsd?: number; // cents (omitted where no US price is set)
   sizes: string[];
@@ -31,6 +33,8 @@ export const PRODUCTS: Product[] = [
     hy: "«Քեզ Պես» շապիկ",
     blurb:
       "The one that started it all — heavyweight oversized cotton with the qez·pes wordmark embroidered over the heart, finished with contrast stitching.",
+    blurbHy: "Այն, որից ամեն ինչ սկսվեց՝ խիտ օվերսայզ բամբակ, սրտի վրա ասեղնագործված qez·pes գրությամբ և հակադիր գույնի կարերով։",
+    badgeHy: "Յոթ գույն",
     priceAmd: 11900,
     priceUsd: 4500,
     sizes: ["S–M", "L–XL"],
@@ -52,6 +56,8 @@ export const PRODUCTS: Product[] = [
     hy: "բալային էներգիա",
     blurb:
       "Coral pink with a cream ringer collar and “made with self-love” hand-embroidered next to a little cherry. Cherry energy, worn on your chest.",
+    blurbHy: "Մարջանավարդագույն՝ կրեմագույն օձիքով և փոքրիկ բալի կողքին ձեռքով ասեղնագործված «made with self-love» գրությամբ։ Բալային էներգիա՝ քո կրծքին։",
+    badgeHy: "Ասեղնագործ",
     priceAmd: 14900,
     priceUsd: 5500,
     sizes: ["S–M", "L–XL"],
@@ -67,6 +73,8 @@ export const PRODUCTS: Product[] = [
     hy: "սերը սկսվում է ինձնից",
     blurb:
       "Soft ivory cotton with “made with self-love” in pink script over the heart. The quietest shirt we make, saying the loudest thing.",
+    blurbHy: "Փափուկ փղոսկրագույն բամբակ՝ սրտի վրա վարդագույն «made with self-love» գրությամբ։ Մեր ամենահանգիստ շապիկը, որն ասում է ամենակարևորը։",
+    badgeHy: "Ասեղնագործ",
     priceAmd: 14900,
     priceUsd: 5500,
     sizes: ["S–M", "L–XL"],
@@ -82,6 +90,8 @@ export const PRODUCTS: Product[] = [
     hy: "«Քեզ Կես» — քո կեսի հետ",
     blurb:
       "Our Valentine's drop: «քեզ♥կես» — “to your half.” Made to be worn together, in wine and in ivory. Price is per piece; hearts sold separately.",
+    blurbHy: "Մեր Վալենտինյան հավաքածուն՝ «քեզ♥կես»։ Ստեղծված միասին կրելու համար՝ գինեգույն և փղոսկրագույն։ Գինը նշված է մեկ հատի համար։",
+    badgeHy: "Սահմանափակ հավաքածու",
     priceAmd: 14900,
     priceUsd: 5500,
     sizes: ["S–M", "L–XL"],
@@ -98,6 +108,7 @@ export const PRODUCTS: Product[] = [
     hy: "«քեզ պես ուժեղ»",
     blurb:
       "A statement tee that says it in Armenian: there is no one as strong as you. Stone gray, oversized, with the words layered front and center.",
+    blurbHy: "Հայերենով ասված շապիկ՝ քեզ պես ուժեղ չկա։ Մոխրագույն, օվերսայզ, բառերը՝ կենտրոնում։",
     priceAmd: 12900,
     priceUsd: 4900,
     sizes: ["S–M", "L–XL"],
@@ -111,6 +122,8 @@ export const PRODUCTS: Product[] = [
     hy: "սեր = love",
     blurb:
       "From our very first drop: a cloud-white hoodie with «սեր» — love — drawn as a big red heart across the back. The original QezPes hug.",
+    blurbHy: "Մեր առաջին հավաքածուից՝ սպիտակ հուդի, մեջքին մեծ կարմիր սրտի տեսքով «սեր» գրությամբ։ QezPes-ի առաջին գրկախառնությունը։",
+    badgeHy: "Առաջին հավաքածու",
     priceAmd: 16900,
     priceUsd: 7500,
     sizes: ["S–M", "L–XL"],
@@ -125,6 +138,8 @@ export const PRODUCTS: Product[] = [
     hy: "ամառային սեր",
     blurb:
       "A soft bucket hat with the qez·pes wordmark stitched on the brim. Your new everyday favorite — the coolest shade of the summer.",
+    blurbHy: "Փափուկ պանամա՝ եզրին ասեղնագործված qez·pes գրությամբ։ Քո նոր ամենօրյա սիրելին՝ ամառվա ամենահով երանգով։",
+    badgeHy: "Նոր",
     priceAmd: 7900,
     priceUsd: 2900,
     sizes: ["One size"],
@@ -140,6 +155,8 @@ export const PRODUCTS: Product[] = [
     hy: "մեր ամենափոքրիկ քեզպեսները",
     blurb:
       "Our first kids collection — tiny tee and shorts sets for ages 3–15, made for playing, running, and becoming more and more քեզ պես every day.",
+    blurbHy: "Մեր առաջին մանկական հավաքածուն՝ շապիկ և շորտ 3–15 տարեկանների համար, խաղալու, վազելու և ամեն օր ավելի ու ավելի քեզ պես դառնալու համար։",
+    badgeHy: "Մանկական · նոր",
     priceAmd: 11900,
     priceUsd: 4500,
     sizes: ["3–7", "8–12", "12–16"],

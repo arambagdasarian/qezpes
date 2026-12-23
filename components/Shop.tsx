@@ -1,21 +1,24 @@
 import Reveal from "./Reveal";
 import ProductCard from "./ProductCard";
 import { PRODUCTS } from "@/lib/products";
+import { t } from "@/lib/copy";
+import type { Lang } from "@/lib/lang";
 
-export default function Shop() {
+export default function Shop({ lang }: { lang: Lang }) {
+  const c = t(lang).shop;
   return (
     <section className="section" id="shop">
       <div className="wrap">
         <Reveal className="section__head" as="div">
           <div>
-            <span className="section__kicker">Խանութ · the shop</span>
+            <span className="section__kicker">{c.kicker}</span>
             <h2 className="section__title">
-              Pick your color, <span className="hy">քո գույնը</span>
+              {c.titleA}
+              <span className="hy">{c.titleHy}</span>
             </h2>
           </div>
           <p className="section__note">
-            Every piece is oversized and unisex, embroidered or hand-printed in Yerevan. Hover a tee to turn it around. Free shipping across
-            Armenia; US orders ship from Los Angeles.
+            {c.note}
           </p>
         </Reveal>
         <div className="shop__grid">
