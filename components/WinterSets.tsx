@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AMD, WINTER_COLORS, WINTER_PIECES } from "@/lib/products";
+import { AMD, USD, WINTER_COLORS, WINTER_PIECES } from "@/lib/products";
 import { asset } from "@/lib/asset";
 import { useCart } from "./cart";
 import Reveal from "./Reveal";
@@ -158,7 +158,10 @@ export default function WinterSets() {
           </div>
 
           <div className="winter__buy">
-            <span className="winter__price">{AMD(piece.priceAmd)}</span>
+            <span className="winter__prices">
+              <span className="winter__price">{AMD(piece.priceAmd)}</span>
+              <span className="price__usd">{USD(piece.priceUsd)} {c.inUs}</span>
+            </span>
             <button className="btn btn--primary" onClick={addToBag}>
               {piece.id === "winter-set" ? c.addSet : piece.id === "winter-pants" ? c.addPants : color.top === "Hoodie" ? c.addHoodie : c.addHalfZip}
             </button>

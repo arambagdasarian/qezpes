@@ -196,26 +196,27 @@ export const WINTER_COLORS: WinterColor[] = [
 ];
 
 export const WINTER_PIECES = [
-  { id: "winter-set", label: "Full set", note: "top + sweatpants", priceAmd: 29900 },
-  { id: "winter-top", label: "Top", note: "hoodie or half-zip", priceAmd: 15900 },
-  { id: "winter-pants", label: "Sweatpants", note: "wide-leg, piped", priceAmd: 15900 },
+  { id: "winter-set", label: "Full set", note: "top + sweatpants", priceAmd: 29900, priceUsd: 12900 },
+  { id: "winter-top", label: "Top", note: "hoodie or half-zip", priceAmd: 15900, priceUsd: 6900 },
+  { id: "winter-pants", label: "Sweatpants", note: "wide-leg, piped", priceAmd: 15900, priceUsd: 6900 },
 ] as const;
 
-const winterProduct = (id: string, name: string, priceAmd: number): Product => ({
+const winterProduct = (id: string, name: string, priceAmd: number, priceUsd: number): Product => ({
   id,
   name,
   hy: "ձմեռային սեթ",
   blurb: "",
   priceAmd,
+  priceUsd,
   sizes: ["S", "M", "L"],
   colorways: WINTER_COLORS,
   hidden: true,
 });
 
 PRODUCTS.push(
-  winterProduct("winter-set", "Winter Set", 29900),
-  winterProduct("winter-top", "Winter Set top", 15900),
-  winterProduct("winter-pants", "Winter Set sweatpants", 15900)
+  winterProduct("winter-set", "Winter Set", 29900, 12900),
+  winterProduct("winter-top", "Winter Set top", 15900, 6900),
+  winterProduct("winter-pants", "Winter Set sweatpants", 15900, 6900)
 );
 
 export const AMD = (n: number) => `${n.toLocaleString("en-US").replace(/,/g, ".")} ֏`;

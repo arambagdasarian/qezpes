@@ -41,7 +41,7 @@ const en = {
     kicker: "Խանութ · the shop",
     titleA: "Pick your color, ",
     titleHy: "քո գույնը",
-    note: "Every piece is oversized and unisex, embroidered or hand-printed in Armenia. Hover a tee to turn it around. Delivered to your door anywhere in Armenia for 1.000 ֏ (next day in Yerevan).",
+    note: "Every piece is oversized and unisex, embroidered or hand-printed in Armenia. Hover a tee to turn it around. Delivered to your door anywhere in Armenia for 1.000\u00a0֏ (next day in Yerevan).",
   },
   card: {
     front: "Front",
@@ -58,6 +58,7 @@ const en = {
     sizes: "sizes",
   },
   winter: {
+    inUs: "in the US",
     badge: "New",
     kicker: "Նոր · QezPes Winter Sets",
     titleA: "The softest thing ",
@@ -208,7 +209,7 @@ const hy: Copy = {
     kicker: "Խանութ",
     titleA: "Ընտրիր ",
     titleHy: "քո գույնը",
-    note: "Բոլոր իրերը օվերսայզ են և ունիսեքս, ասեղնագործված կամ ձեռքով տպագրված Հայաստանում։ Մկնիկը պահիր շապիկի վրա՝ հետևի կողմը տեսնելու համար։ Առաքում ձեր հասցեով ամբողջ Հայաստանում՝ 1.000 ֏ (Երևանում՝ հաջորդ օրը)։",
+    note: "Բոլոր իրերը օվերսայզ են և ունիսեքս, ասեղնագործված կամ ձեռքով տպագրված Հայաստանում։ Մկնիկը պահիր շապիկի վրա՝ հետևի կողմը տեսնելու համար։ Առաքում ձեր հասցեով ամբողջ Հայաստանում՝ 1.000\u00a0֏ (Երևանում՝ հաջորդ օրը)։",
   },
   card: {
     front: "Առջև",
@@ -225,6 +226,7 @@ const hy: Copy = {
     sizes: "չափսեր",
   },
   winter: {
+    inUs: "ԱՄՆ-ում",
     badge: "Նոր",
     kicker: "Նոր · QezPes ձմեռային սեթեր",
     titleA: "Ամենափափուկ բանը, ",
