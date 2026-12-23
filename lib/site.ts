@@ -20,3 +20,6 @@ export const BUSINESS = {
 
 export const INFO_PAGES = ["about", "delivery", "returns", "privacy", "payments", "terms"] as const;
 export type InfoSlug = (typeof INFO_PAGES)[number];
+
+/** Delivery fee within Armenia (Patet Delivery), AMD. */
+export const DELIVERY_AMD = 1000;

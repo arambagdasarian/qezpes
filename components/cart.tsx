@@ -15,7 +15,7 @@ import { asset } from "@/lib/asset";
 import { useLang } from "@/lib/i18n";
 import { t } from "@/lib/copy";
 import { localePath } from "@/lib/lang";
-import { BUSINESS } from "@/lib/site";
+import { BUSINESS, DELIVERY_AMD } from "@/lib/site";
 import PayLogos from "./PayLogos";
 
 export type CartLine = {
@@ -130,7 +130,8 @@ export function CartDrawer() {
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
-  const totalAmd = detailed.reduce((s, l) => s + l.product.priceAmd * l.qty, 0);
+  const itemsAmd = detailed.reduce((s, l) => s + l.product.priceAmd * l.qty, 0);
+  const totalAmd = itemsAmd > 0 ? itemsAmd + DELIVERY_AMD : 0;
   const totalUsd = detailed.reduce((s, l) => s + (l.product.priceUsd ?? 0) * l.qty, 0);
   const usdKnown = detailed.every((l) => l.product.priceUsd);
 
@@ -140,7 +141,7 @@ export function CartDrawer() {
     const summary = detailed
       .map((l) => `• ${l.product.name} — ${l.color.name} / ${l.size} × ${l.qty}`)
       .join("\n");
-    return `${c.dmHello}\n${summary}\n${c.dmTotal}: ${AMD(totalAmd)}${usdKnown ? ` (${USD(totalUsd)})` : ""}`;
+    return `${c.dmHello}\n${summary}\n${c.shipping}: ${AMD(DELIVERY_AMD)}\n${c.dmTotal}: ${AMD(totalAmd)}${usdKnown ? ` (${USD(totalUsd)})` : ""}`;
   };
   const ready = () => {
     if (agreed) return true;
@@ -222,6 +223,14 @@ export function CartDrawer() {
               {c.copied}
             </div>
           )}
+          <div className="cart__line">
+            <span>{c.subtotal}</span>
+            <span>{AMD(itemsAmd)}</span>
+          </div>
+          <div className="cart__line">
+            <span>{c.shipping}</span>
+            <span>{AMD(DELIVERY_AMD)}</span>
+          </div>
           <div className="cart__total">
             <span>
               {c.total}

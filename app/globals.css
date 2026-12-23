@@ -2649,3 +2649,16 @@ html.js .reveal:not(.is-in) {
 .price__amd {
   white-space: nowrap;
 }
+
+/* bag: items + delivery lines above the total */
+.cart__line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--cocoa-soft);
+  margin-bottom: -0.55rem;
+}
+.cart__line + .cart__total {
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}

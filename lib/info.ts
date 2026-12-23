@@ -67,30 +67,26 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
     },
     delivery: {
       title: "Delivery",
-      intro: "We deliver to your address. There is no in-store pick-up.",
+      intro: "We deliver to your address. All orders within Armenia are delivered by Patet Delivery. There is no in-store pick-up.",
       sections: [
         {
           h: "Where we deliver",
           body: [
             "We deliver to any address in the Republic of Armenia: Yerevan and every region.",
-            "Orders paid on this website are delivered within Armenia only. For delivery outside Armenia (for example, to the United States), please write to us before ordering: such orders are arranged individually and are not paid through this website.",
+            "We currently do not ship from Armenia to the United States. Customers in the US can order only the items available in our Los Angeles stock: write to us to order them. These orders are not paid through this website.",
           ],
         },
         {
-          h: "Cost",
-          body: ["Delivery within Armenia is free of charge."],
-        },
-        {
-          h: "Delivery times",
+          h: "Cost and delivery times",
           body: [
             {
               list: [
-                "Yerevan: 1–3 business days after your order is confirmed.",
-                "Other regions of Armenia: 2–5 business days after your order is confirmed.",
+                "Yerevan: next-day delivery by courier, 1,000 AMD.",
+                "Other regions of Armenia: postal delivery, 1,000 AMD. Delivery times depend on your region; we tell you the expected date when we confirm your order.",
                 "Pre-order items are delivered on the date stated on the product at the time of your order.",
               ],
             },
-            "We contact you before delivery to agree on a convenient time. If a delivery is delayed for reasons beyond our control, we will let you know and give you a new date.",
+            "The delivery fee is shown in your bag and added to your order total. If a delivery is delayed for reasons beyond our control, we will let you know and give you a new date.",
           ],
         },
         {
@@ -103,7 +99,7 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         {
           h: "If we can’t reach you",
           body: [
-            "If no one is available at the agreed time, we will arrange a second delivery. If the order still cannot be delivered, we will contact you to cancel it and refund the payment to your card.",
+            "If the order can’t be delivered at the agreed time, we will contact you to arrange delivery again. If it still cannot be delivered, we will contact you to cancel the order and refund the payment to your card.",
           ],
         },
       ],
@@ -114,16 +110,23 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         "We want you to love what you ordered. If something isn’t right, you can return it under the rules below, in line with the Republic of Armenia Law on Consumer Rights Protection.",
       sections: [
         {
-          h: "Returning an item you don’t want",
+          h: "Returning an item",
           body: [
-            "You may return or exchange an item within 14 days of receiving it, provided it is unworn, unwashed, undamaged and has its original tags and packaging.",
-            "Return delivery for these returns is paid by the customer.",
+            {
+              list: [
+                "You can return an item within 14 days of receiving it.",
+                "It must be unworn, unwashed and in its original condition.",
+                "Customized and personalized items can’t be returned.",
+                "Please keep your purchase receipt: it is needed for a return.",
+                "Return delivery is paid by the customer.",
+              ],
+            },
           ],
         },
         {
           h: "Faulty or wrong items",
           body: [
-            "If an item arrives faulty, damaged or different from what you ordered, write to us within 14 days of receiving it, with a photo. We will collect it at our cost and, as you prefer, replace it or refund the full price.",
+            "If an item arrives faulty, damaged or different from what you ordered, write to us within 14 days of receiving it, with a photo. We will cover the return and, as you prefer, replace it or refund the full price.",
           ],
         },
         {
@@ -131,9 +134,9 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
           body: [
             {
               list: [
-                `Email ${BUSINESS.email} (or message ${BUSINESS.instagramHandle}) with your name, the item and the reason for the return.`,
+                `Email ${BUSINESS.email} (or message ${BUSINESS.instagramHandle}) with your name, the item, your receipt and the reason for the return.`,
                 "We confirm the return and agree how the item will be sent back to us.",
-                "We inspect the item when it arrives and confirm the refund or exchange.",
+                "We receive and inspect the item and confirm the refund.",
               ],
             },
           ],
@@ -141,8 +144,8 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         {
           h: "Refunds",
           body: [
-            "Refunds for card payments are made only to the same card used for the payment. We do not give cash refunds for card payments.",
-            "We start the refund within 3 business days of receiving and checking the returned item. Depending on your bank, the money usually appears on your card within 3–10 business days.",
+            "Once the returned item has been received, inspected and approved, we issue the refund the following day.",
+            "Refunds for card payments are made only to the same card used for the payment. We do not give cash refunds for card payments. Depending on your bank, the money can take a few business days to appear on your card.",
             "If an order is cancelled before it is delivered, we refund the full amount to your card.",
           ],
         },
@@ -271,7 +274,7 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         {
           h: "Prices",
           body: [
-            "All prices are shown and charged in Armenian drams (AMD). The price shown when you order is the final price; delivery within Armenia is free. Prices in US dollars are given for reference only, for customers abroad.",
+            "All prices are shown and charged in Armenian drams (AMD). Delivery within Armenia costs 1,000 AMD and is added to your order total, as described in the Delivery terms. Prices in US dollars apply only to items from our Los Angeles stock, ordered by message.",
             "We add no extra fees for paying by card.",
           ],
         },
@@ -359,27 +362,26 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
     },
     delivery: {
       title: "Առաքում",
-      intro: "Առաքումն իրականացվում է ձեր հասցեով։ Խանութից վերցնելու տարբերակ չկա։",
+      intro: "Առաքումն իրականացվում է ձեր հասցեով։ Հայաստանի տարածքում բոլոր պատվերներն առաքվում են Patet Delivery ծառայության միջոցով։ Խանութից վերցնելու տարբերակ չկա։",
       sections: [
         {
           h: "Ուր ենք առաքում",
           body: [
             "Առաքում ենք Հայաստանի Հանրապետության ցանկացած հասցեով՝ Երևանում և բոլոր մարզերում։",
-            "Այս կայքում վճարված պատվերներն առաքվում են միայն Հայաստանի տարածքում։ Հայաստանից դուրս (օրինակ՝ ԱՄՆ) առաքման համար խնդրում ենք նախապես գրել մեզ․ նման պատվերները կազմակերպվում են անհատապես և չեն վճարվում այս կայքի միջոցով։",
+            "Այս պահին Հայաստանից ԱՄՆ առաքում չենք իրականացնում։ ԱՄՆ-ում գտնվող գնորդները կարող են պատվիրել միայն մեր Լոս Անջելեսի պահեստում առկա ապրանքները՝ գրելով մեզ։ Այդ պատվերները չեն վճարվում այս կայքի միջոցով։",
           ],
         },
-        { h: "Արժեք", body: ["Առաքումը Հայաստանի տարածքում անվճար է։"] },
         {
-          h: "Առաքման ժամկետներ",
+          h: "Արժեք և ժամկետներ",
           body: [
             {
               list: [
-                "Երևան՝ պատվերի հաստատումից հետո 1–3 աշխատանքային օրվա ընթացքում։",
-                "Հայաստանի մյուս մարզեր՝ պատվերի հաստատումից հետո 2–5 աշխատանքային օրվա ընթացքում։",
+                "Երևան՝ առաքում հաջորդ օրը, առաքիչի միջոցով, 1.000 ֏։",
+                "Հայաստանի մարզեր՝ փոստային առաքում, 1.000 ֏։ Ժամկետը կախված է մարզից․ պատվերը հաստատելիս կնշենք առաքման սպասվող ամսաթիվը։",
                 "Նախապատվերով իրերն առաքվում են պատվերի պահին ապրանքի մոտ նշված ամսաթվին։",
               ],
             },
-            "Առաքումից առաջ կապ ենք հաստատում ձեզ հետ՝ հարմար ժամը համաձայնեցնելու համար։ Մեզնից անկախ պատճառներով ուշացման դեպքում կտեղեկացնենք ձեզ և կնշենք նոր ամսաթիվ։",
+            "Առաքման արժեքը ցուցադրվում է զամբյուղում և ավելացվում պատվերի ընդհանուր գումարին։ Մեզնից անկախ պատճառներով ուշացման դեպքում կտեղեկացնենք ձեզ և կնշենք նոր ամսաթիվ։",
           ],
         },
         {
@@ -392,7 +394,7 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         {
           h: "Եթե չենք կարողանում կապվել ձեզ հետ",
           body: [
-            "Եթե համաձայնեցված ժամին ոչ ոք չկա, կկազմակերպենք կրկնակի առաքում։ Եթե պատվերը կրկին հնարավոր չէ առաքել, կկապվենք ձեզ հետ՝ այն չեղարկելու և գումարը ձեր քարտին վերադարձնելու համար։",
+            "Եթե պատվերը հնարավոր չէ առաքել համաձայնեցված ժամին, կկապվենք ձեզ հետ՝ առաքումը կրկին կազմակերպելու համար։ Եթե այն կրկին հնարավոր չէ առաքել, կկապվենք ձեզ հետ՝ պատվերը չեղարկելու և գումարը ձեր քարտին վերադարձնելու համար։",
           ],
         },
       ],
@@ -403,16 +405,23 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         "Ուզում ենք, որ սիրեք ձեր պատվերը։ Եթե ինչ-որ բան այնպես չէ, կարող եք վերադարձնել այն ստորև նշված կանոններով՝ «Սպառողների իրավունքների պաշտպանության մասին» ՀՀ օրենքին համապատասխան։",
       sections: [
         {
-          h: "Ապրանքի վերադարձ կամ փոխանակում",
+          h: "Ապրանքի վերադարձ",
           body: [
-            "Կարող եք վերադարձնել կամ փոխանակել ապրանքը ստանալուց հետո 14 օրվա ընթացքում, եթե այն չի կրվել, չի լվացվել, վնասված չէ և պահպանված են բնօրինակ պիտակներն ու փաթեթավորումը։",
-            "Այս դեպքում վերադարձի առաքման ծախսը կրում է գնորդը։",
+            {
+              list: [
+                "Ապրանքը կարող եք վերադարձնել ստանալուց հետո 14 օրվա ընթացքում։",
+                "Այն պետք է կրված չլինի, լվացված չլինի և լինի իր սկզբնական վիճակում։",
+                "Անհատական պատվերով և անհատականացված ապրանքները ենթակա չեն վերադարձի։",
+                "Խնդրում ենք պահպանել գնման անդորրագիրը․ այն անհրաժեշտ է վերադարձի համար։",
+                "Վերադարձի առաքման ծախսը կրում է գնորդը։",
+              ],
+            },
           ],
         },
         {
           h: "Թերի կամ սխալ ապրանք",
           body: [
-            "Եթե ապրանքը ստացել եք թերի, վնասված կամ պատվիրվածից տարբեր, գրեք մեզ ստանալուց հետո 14 օրվա ընթացքում՝ կցելով լուսանկար։ Մենք մեր հաշվին կվերցնենք այն և, ըստ ձեր ընտրության, կփոխարինենք կամ կվերադարձնենք ամբողջ գումարը։",
+            "Եթե ապրանքը ստացել եք թերի, վնասված կամ պատվիրվածից տարբեր, գրեք մեզ ստանալուց հետո 14 օրվա ընթացքում՝ կցելով լուսանկար։ Վերադարձի ծախսը կհոգանք մենք և, ըստ ձեր ընտրության, կփոխարինենք ապրանքը կամ կվերադարձնենք ամբողջ գումարը։",
           ],
         },
         {
@@ -420,9 +429,9 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
           body: [
             {
               list: [
-                `Գրեք ${BUSINESS.email} հասցեին (կամ ${BUSINESS.instagramHandle} Instagram էջին)՝ նշելով ձեր անունը, ապրանքը և վերադարձի պատճառը։`,
+                `Գրեք ${BUSINESS.email} հասցեին (կամ ${BUSINESS.instagramHandle} Instagram էջին)՝ նշելով ձեր անունը, ապրանքը, կցելով անդորրագիրը և նշելով վերադարձի պատճառը։`,
                 "Մենք կհաստատենք վերադարձը և կհամաձայնեցնենք, թե ինչպես ուղարկել ապրանքը։",
-                "Ապրանքը ստանալուց հետո կստուգենք այն և կհաստատենք գումարի վերադարձը կամ փոխանակումը։",
+                "Ապրանքը ստանալուց հետո կստուգենք այն և կհաստատենք գումարի վերադարձը։",
               ],
             },
           ],
@@ -430,8 +439,8 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         {
           h: "Գումարի հետվճարում",
           body: [
-            "Քարտով վճարված գումարը վերադարձվում է միայն նույն քարտին, որով կատարվել է վճարումը։ Քարտային վճարումների դիմաց կանխիկ գումար չենք վերադարձնում։",
-            "Վերադարձված ապրանքը ստանալուց և ստուգելուց հետո 3 աշխատանքային օրվա ընթացքում նախաձեռնում ենք գումարի վերադարձը։ Կախված ձեր բանկից՝ գումարը սովորաբար հասնում է քարտին 3–10 աշխատանքային օրվա ընթացքում։",
+            "Վերադարձված ապրանքը ստանալուց, ստուգելուց և հաստատելուց հետո գումարը վերադարձնում ենք հաջորդ օրը։",
+            "Քարտով վճարված գումարը վերադարձվում է միայն նույն քարտին, որով կատարվել է վճարումը։ Քարտային վճարումների դիմաց կանխիկ գումար չենք վերադարձնում։ Կախված ձեր բանկից՝ գումարը քարտին կարող է հասնել մի քանի աշխատանքային օրվա ընթացքում։",
             "Եթե պատվերը չեղարկվում է մինչև առաքումը, ամբողջ գումարը վերադարձվում է ձեր քարտին։",
           ],
         },
@@ -555,7 +564,7 @@ const DOCS: Record<Lang, Record<InfoSlug, InfoDoc>> = {
         {
           h: "Գներ",
           body: [
-            "Բոլոր գները նշված են և գանձվում են հայկական դրամով (AMD)։ Պատվերի պահին նշված գինը վերջնական է․ Հայաստանի տարածքում առաքումն անվճար է։ ԱՄՆ դոլարով գները նշված են միայն տեղեկատվական նպատակով՝ արտասահմանյան գնորդների համար։",
+            "Բոլոր գները նշված են և գանձվում են հայկական դրամով (AMD)։ Հայաստանի տարածքում առաքման արժեքը 1.000 ֏ է և ավելացվում է պատվերի ընդհանուր գումարին՝ առաքման պայմաններին համապատասխան։ ԱՄՆ դոլարով գները վերաբերում են միայն մեր Լոս Անջելեսի պահեստի ապրանքներին, որոնք պատվիրվում են հաղորդագրությամբ։",
             "Քարտով վճարելու համար լրացուցիչ վճարներ չենք գանձում։",
           ],
         },
